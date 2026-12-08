@@ -68,5 +68,12 @@ target_compile_options(system-monitor-tests
     PRIVATE -Wall -Wextra -Wpedantic
 )
 
+if(ENABLE_ASAN)
+    target_compile_options(system-monitor-tests PRIVATE
+        -fsanitize=address -fno-omit-frame-pointer
+    )
+    target_link_options(system-monitor-tests PRIVATE -fsanitize=address)
+endif()
+
 include(GoogleTest)
 gtest_discover_tests(system-monitor-tests)
